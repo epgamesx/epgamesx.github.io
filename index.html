@@ -417,19 +417,41 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 13px 14px;
+      padding: 11px 14px;
       border-radius: var(--radius-sm);
       background-color: #162A44;
       border-left: 4px solid var(--vermilion);
-      transition: background-color 0.15s ease;
+      transition: background-color 0.15s ease, transform 0.15s ease;
     }
 
     .mini-title-row:hover {
       background-color: #1D3554;
+      transform: translateX(2px);
     }
 
     .mini-title-row--jade {
       border-left-color: var(--jade-bright);
+    }
+
+    .mini-title-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mini-title-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      background-color: var(--navy-deep);
+    }
+
+    .mini-title-info {
+      min-width: 0;
     }
 
     .mini-title-name {
@@ -470,6 +492,14 @@
       font-family: var(--font-mono);
       font-size: 11.5px;
       color: #8BA4C4;
+    }
+
+    /* Anchor scroll offset below sticky header */
+    #games,
+    #business-info,
+    #title-joseon,
+    #title-yokai {
+      scroll-margin-top: 96px;
     }
 
     /* ==================== Sections ==================== */
@@ -715,9 +745,25 @@
     .game-head {
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 8px 14px;
+    }
+
+    .game-title-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .game-title-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background-color: var(--bg);
     }
 
     .game-title {
@@ -787,6 +833,355 @@
     .chip--neutral {
       background-color: #EEF1F5;
       color: #465466;
+    }
+
+    /* ==================== Screenshot Gallery Strip ==================== */
+    .game-gallery {
+      grid-column: 1 / -1;
+      border-top: 1px solid #EAE5DC;
+      background-color: #FAF8F4;
+      padding: 18px 24px 22px;
+    }
+
+    .game-card--yokai .game-gallery {
+      background-color: #F4F8F9;
+      border-top-color: #DFEAEB;
+    }
+
+    .gallery-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .gallery-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .gallery-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .gallery-count {
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      background-color: var(--vermilion-tint);
+      color: var(--vermilion-dark);
+    }
+
+    .game-card--yokai .gallery-count {
+      background-color: var(--jade-tint);
+      color: #0E5C52;
+    }
+
+    .gallery-hint {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .gallery-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .gallery-arrow {
+      appearance: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .gallery-arrow:hover {
+      background-color: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .gallery-arrow svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .gallery-track {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scroll-snap-type: x proximity;
+      padding-bottom: 6px;
+      scrollbar-width: thin;
+      scrollbar-color: #C4CCD7 transparent;
+    }
+
+    .gallery-track::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .gallery-track::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .gallery-track::-webkit-scrollbar-thumb {
+      background-color: #C4CCD7;
+      border-radius: 3px;
+    }
+
+    .shot-card {
+      appearance: none;
+      flex: 0 0 236px;
+      scroll-snap-align: start;
+      padding: 0;
+      text-align: left;
+      background-color: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .shot-card:hover {
+      border-color: var(--vermilion);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(15, 30, 49, 0.1);
+    }
+
+    .game-card--yokai .shot-card:hover {
+      border-color: var(--jade);
+    }
+
+    .shot-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background-color: var(--navy-deep);
+    }
+
+    .shot-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .shot-card:hover .shot-thumb img {
+      transform: scale(1.04);
+    }
+
+    .shot-caption {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 10px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-body);
+      background-color: var(--surface);
+    }
+
+    .shot-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--vermilion);
+    }
+
+    .game-card--yokai .shot-num {
+      color: var(--jade);
+    }
+
+    /* ==================== Lightbox Modal ==================== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: rgba(12, 22, 36, 0.94);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 24px 24px;
+    }
+
+    .lightbox-top {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: #FFFFFF;
+    }
+
+    .lightbox-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lightbox-game {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .lightbox-caption {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--gold-bright);
+    }
+
+    .lightbox-counter {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #9EB3CD;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background-color: #1A2F4A;
+    }
+
+    .lightbox-close {
+      appearance: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      border: 1px solid #2E4869;
+      background-color: #162B45;
+      color: #FFFFFF;
+      font-size: 20px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .lightbox-close:hover {
+      background-color: var(--vermilion);
+      border-color: var(--vermilion);
+    }
+
+    .lightbox-stage {
+      flex: 1;
+      min-height: 0;
+      max-width: 1240px;
+      width: 100%;
+      margin: 16px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .lightbox-nav {
+      appearance: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 6px;
+      border: 1px solid #2E4869;
+      background-color: #162B45;
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .lightbox-nav:hover {
+      background-color: var(--gold);
+      border-color: var(--gold);
+      color: var(--navy-deep);
+    }
+
+    .lightbox-nav svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .lightbox-img-wrap {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 70vh;
+      width: auto;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid #2C4360;
+      background-color: #0A1422;
+    }
+
+    .lightbox-thumbs {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 0;
+    }
+
+    .lightbox-thumb {
+      appearance: none;
+      flex: 0 0 88px;
+      aspect-ratio: 16 / 9;
+      padding: 0;
+      border: 2px solid transparent;
+      border-radius: 4px;
+      overflow: hidden;
+      opacity: 0.55;
+      background-color: #0F1E31;
+      cursor: pointer;
+      transition: opacity 0.15s ease, border-color 0.15s ease;
+    }
+
+    .lightbox-thumb:hover {
+      opacity: 0.9;
+    }
+
+    .lightbox-thumb.is-active {
+      opacity: 1;
+      border-color: var(--gold-bright);
+    }
+
+    .lightbox-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     /* ==================== Business Information ==================== */
@@ -1053,6 +1448,13 @@
     }
 
     @media (max-width: 720px) {
+      #games,
+      #business-info,
+      #title-joseon,
+      #title-yokai {
+        scroll-margin-top: 136px;
+      }
+
       .container {
         padding: 0 18px;
       }
@@ -1079,6 +1481,31 @@
 
       .game-body {
         padding: 22px 20px;
+      }
+
+      .game-gallery {
+        padding: 16px 18px 20px;
+      }
+
+      .shot-card {
+        flex: 0 0 210px;
+      }
+
+      .lightbox {
+        padding: 14px;
+      }
+
+      .lightbox-stage {
+        gap: 8px;
+      }
+
+      .lightbox-nav {
+        width: 36px;
+        height: 36px;
+      }
+
+      .lightbox-thumbs {
+        justify-content: flex-start;
       }
 
       .info-row {
@@ -1173,17 +1600,23 @@
 
           <div class="hero-titles-mini">
             <a href="#title-joseon" class="mini-title-row">
-              <div>
-                <span class="mini-title-name" data-ko="《조선맞고록》" data-en="Joseon Matgorok">《조선맞고록》</span>
-                <span class="mini-title-sub" data-ko="싱글 스토리 맞고 · Android" data-en="Single-Player Narrative Matgo · Android">싱글 스토리 맞고 · Android</span>
+              <div class="mini-title-left">
+                <img src="구글플레이/icon_512.png" alt="조선맞고록 아이콘" class="mini-title-icon" />
+                <div class="mini-title-info">
+                  <span class="mini-title-name" data-ko="《조선맞고록》" data-en="Joseon Matgorok">《조선맞고록》</span>
+                  <span class="mini-title-sub" data-ko="싱글 스토리 맞고 · Android" data-en="Single-Player Narrative Matgo · Android">싱글 스토리 맞고 · Android</span>
+                </div>
               </div>
               <span class="mini-title-tag" data-ko="대표작" data-en="Flagship">대표작</span>
             </a>
 
             <a href="#title-yokai" class="mini-title-row mini-title-row--jade">
-              <div>
-                <span class="mini-title-name" data-ko="《타이니 히어로즈》" data-en="Tiny Heroes">《타이니 히어로즈》</span>
-                <span class="mini-title-sub" data-ko="K-오컬트 정통 방치형 RPG" data-en="K-Occult Authentic Idle RPG">K-오컬트 정통 방치형 RPG</span>
+              <div class="mini-title-left">
+                <img src="타이니히어로즈_1920x1080/아이콘_512x512.png" alt="타이니 히어로즈 아이콘" class="mini-title-icon" />
+                <div class="mini-title-info">
+                  <span class="mini-title-name" data-ko="《타이니 히어로즈》" data-en="Tiny Heroes">《타이니 히어로즈》</span>
+                  <span class="mini-title-sub" data-ko="K-오컬트 정통 방치형 RPG" data-en="K-Occult Authentic Idle RPG">K-오컬트 정통 방치형 RPG</span>
+                </div>
               </div>
               <span class="mini-title-tag mini-title-tag--jade" data-ko="제작중" data-en="Upcoming">제작중</span>
             </a>
@@ -1248,7 +1681,10 @@
             <div class="game-body">
               <div>
                 <div class="game-head">
-                  <h3 class="game-title" data-ko="《조선맞고록》" data-en="Joseon Matgorok">《조선맞고록》</h3>
+                  <div class="game-title-wrap">
+                    <img src="구글플레이/icon_512.png" alt="조선맞고록 아이콘" class="game-title-icon" />
+                    <h3 class="game-title" data-ko="《조선맞고록》" data-en="Joseon Matgorok">《조선맞고록》</h3>
+                  </div>
                   <span class="game-tagline game-tagline--joseon" data-ko="“한 판, 한 판이 이야기가 된다”" data-en="“Every Match Unfolds a Story”">“한 판, 한 판이 이야기가 된다”</span>
                 </div>
 
@@ -1262,6 +1698,60 @@
               <div class="game-tags">
                 <span class="chip chip--vermilion" data-ko="싱글 스토리 맞고" data-en="Single-Player Narrative Matgo">싱글 스토리 맞고</span>
                 <span class="chip chip--gold">Android / Mobile</span>
+              </div>
+            </div>
+
+            <!-- Screenshots Gallery: 조선맞고록 -->
+            <div class="game-gallery">
+              <div class="gallery-head">
+                <div class="gallery-title-group">
+                  <span class="gallery-label" data-ko="게임 스크린샷" data-en="Game Screenshots">게임 스크린샷</span>
+                  <span class="gallery-count" data-ko="8장" data-en="8 images">8장</span>
+                  <span class="gallery-hint" data-ko="클릭하여 크게 보기" data-en="Click to expand">클릭하여 크게 보기</span>
+                </div>
+                <div class="gallery-nav">
+                  <button type="button" class="gallery-arrow" onclick="scrollGallery('gallery-joseon', -1)" aria-label="이전 스크린샷">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+                  </button>
+                  <button type="button" class="gallery-arrow" onclick="scrollGallery('gallery-joseon', 1)" aria-label="다음 스크린샷">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div id="gallery-joseon" class="gallery-track">
+                <button type="button" class="shot-card" onclick="openLightbox('joseon', 0)">
+                  <div class="shot-thumb"><img src="구글플레이/screenshot_01_손맛타격_1920x1080.png" alt="조선맞고록 스크린샷 01 - 손맛 타격" loading="lazy" /></div>
+                  <div class="shot-caption"><span class="shot-num">01</span><span data-ko="손맛 타격" data-en="Ink-Splash Impact">손맛 타격</span></div>
+                </button>
+                <button type="button" class="shot-card" onclick="openLightbox('joseon', 1)">
+                  <div class="shot-thumb"><img src="구글플레이/screenshot_02_고스톱승부_1920x1080.png" alt="조선맞고록 스크린샷 02 - 고스톱 승부" loading="lazy" /></div>
+                  <div class="shot-caption"><span class="shot-num">02</span><span data-ko="고스톱 승부" data-en="Go-Stop Showdown">고스톱 승부</span></div>
+                </button>
+                <button type="button" class="shot-card" onclick="openLightbox('joseon', 2)">
+                  <div class="shot-thumb"><img src="구글플레이/screenshot_03_20명캐릭터_1920x1080.png" alt="조선맞고록 스크린샷 03 - 20명 캐릭터" loading="lazy" /></div>
+                  <div class="shot-caption"><span class="shot-num">03</span><span data-ko="20명 캐릭터" data-en="20 Characters">20명 캐릭터</span></div>
+                </button>
+                <button type="button" class="shot-card" onclick="openLightbox('joseon', 3)">
+                  <div class="shot-thumb"><img src="구글플레이/screenshot_04_천명패스토리_1920x1080.png" alt="조선맞고록 스크린샷 04 - 천명패 스토리" loading="lazy" /></div>
+                  <div class="shot-caption"><span class="shot-num">04</span><span data-ko="천명패 스토리" data-en="Fate Card Story">천명패 스토리</span></div>
+                </button>
+                <button type="button" class="shot-card" onclick="openLightbox('joseon', 4)">
+                  <div class="shot-thumb"><img src="구글플레이/screenshot_05_묘수풀이50탄_1920x1080.png" alt="조선맞고록 스크린샷 05 - 묘수풀이 50탄" loading="lazy" /></div>
+                  <div class="shot-caption"><span class="shot-num">05</span><span data-ko="묘수풀이 50탄" data-en="50 Puzzle Stages">묘수풀이 50탄</span></div>
+                </button>
+                <button type="button" class="shot-card" onclick="openLightbox('joseon', 5)">
+                  <div class="shot-thumb"><img src="구글플레이/screenshot_06_전략아이템_1920x1080.png" alt="조선맞고록 스크린샷 06 - 전략 아이템" loading="lazy" /></div>
+                  <div class="shot-caption"><span class="shot-num">06</span><span data-ko="전략 아이템" data-en="Strategic Items">전략 아이템</span></div>
+                </button>
+                <button type="button" class="shot-card" onclick="openLightbox('joseon', 6)">
+                  <div class="shot-thumb"><img src="구글플레이/screenshot_07_패스킨도감_1920x1080.png" alt="조선맞고록 스크린샷 07 - 패 스킨 도감" loading="lazy" /></div>
+                  <div class="shot-caption"><span class="shot-num">07</span><span data-ko="패 스킨 도감" data-en="Card Skin Codex">패 스킨 도감</span></div>
+                </button>
+                <button type="button" class="shot-card" onclick="openLightbox('joseon', 7)">
+                  <div class="shot-thumb"><img src="구글플레이/screenshot_08_매일다른판_1920x1080.png" alt="조선맞고록 스크린샷 08 - 매일 다른 판" loading="lazy" /></div>
+                  <div class="shot-caption"><span class="shot-num">08</span><span data-ko="매일 다른 판" data-en="Daily Matches">매일 다른 판</span></div>
+                </button>
               </div>
             </div>
           </article>
@@ -1306,7 +1796,10 @@
             <div class="game-body">
               <div>
                 <div class="game-head">
-                  <h3 class="game-title" data-ko="《타이니 히어로즈》" data-en="Tiny Heroes">《타이니 히어로즈》</h3>
+                  <div class="game-title-wrap">
+                    <img src="타이니히어로즈_1920x1080/아이콘_512x512.png" alt="타이니 히어로즈 아이콘" class="game-title-icon" />
+                    <h3 class="game-title" data-ko="《타이니 히어로즈》" data-en="Tiny Heroes">《타이니 히어로즈》</h3>
+                  </div>
                   <span class="game-tagline game-tagline--yokai" data-ko="K-오컬트 정통 방치형 RPG" data-en="K-Occult Authentic Idle RPG">K-오컬트 정통 방치형 RPG</span>
                 </div>
 
@@ -1321,6 +1814,60 @@
                 <span class="chip chip--jade">K-오컬트</span>
                 <span class="chip chip--cobalt" data-ko="정통 방치형 RPG" data-en="Authentic Idle RPG">정통 방치형 RPG</span>
                 <span class="chip chip--neutral" data-ko="개발중 (In Development)" data-en="In Development">개발중 (In Development)</span>
+              </div>
+            </div>
+
+            <!-- Screenshots Gallery: 타이니 히어로즈 -->
+            <div class="game-gallery">
+              <div class="gallery-head">
+                <div class="gallery-title-group">
+                  <span class="gallery-label" data-ko="게임 스크린샷" data-en="Game Screenshots">게임 스크린샷</span>
+                  <span class="gallery-count" data-ko="8장" data-en="8 images">8장</span>
+                  <span class="gallery-hint" data-ko="클릭하여 크게 보기" data-en="Click to expand">클릭하여 크게 보기</span>
+                </div>
+                <div class="gallery-nav">
+                  <button type="button" class="gallery-arrow" onclick="scrollGallery('gallery-tiny', -1)" aria-label="이전 스크린샷">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+                  </button>
+                  <button type="button" class="gallery-arrow" onclick="scrollGallery('gallery-tiny', 1)" aria-label="다음 스크린샷">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div id="gallery-tiny" class="gallery-track">
+                <button type="button" class="shot-card" onclick="openLightbox('tiny', 0)">
+                  <div class="shot-thumb"><img src="타이니히어로즈_1920x1080/01_전투.jpg" alt="타이니 히어로즈 스크린샷 01 - 전투" loading="lazy" /></div>
+                  <div class="shot-caption"><span class="shot-num">01</span><span data-ko="전투" data-en="Auto Battle">전투</span></div>
+                </button>
+                <button type="button" class="shot-card" onclick="openLightbox('tiny', 1)">
+                  <div class="shot-thumb"><img src="타이니히어로즈_1920x1080/02_영웅.jpg" alt="타이니 히어로즈 스크린샷 02 - 영웅" loading="lazy" /></div>
+                  <div class="shot-caption"><span class="shot-num">02</span><span data-ko="영웅" data-en="Heroes">영웅</span></div>
+                </button>
+                <button type="button" class="shot-card" onclick="openLightbox('tiny', 2)">
+                  <div class="shot-thumb"><img src="타이니히어로즈_1920x1080/03_십이지신.jpg" alt="타이니 히어로즈 스크린샷 03 - 십이지신" loading="lazy" /></div>
+                  <div class="shot-caption"><span class="shot-num">03</span><span data-ko="십이지신" data-en="Twelve Zodiac">십이지신</span></div>
+                </button>
+                <button type="button" class="shot-card" onclick="openLightbox('tiny', 3)">
+                  <div class="shot-thumb"><img src="타이니히어로즈_1920x1080/04_보스.jpg" alt="타이니 히어로즈 스크린샷 04 - 보스" loading="lazy" /></div>
+                  <div class="shot-caption"><span class="shot-num">04</span><span data-ko="보스" data-en="Boss Raid">보스</span></div>
+                </button>
+                <button type="button" class="shot-card" onclick="openLightbox('tiny', 4)">
+                  <div class="shot-thumb"><img src="타이니히어로즈_1920x1080/05_환수.jpg" alt="타이니 히어로즈 스크린샷 05 - 환수" loading="lazy" /></div>
+                  <div class="shot-caption"><span class="shot-num">05</span><span data-ko="환수" data-en="Spirit Beasts">환수</span></div>
+                </button>
+                <button type="button" class="shot-card" onclick="openLightbox('tiny', 5)">
+                  <div class="shot-thumb"><img src="타이니히어로즈_1920x1080/06_모험.jpg" alt="타이니 히어로즈 스크린샷 06 - 모험" loading="lazy" /></div>
+                  <div class="shot-caption"><span class="shot-num">06</span><span data-ko="모험" data-en="Adventure">모험</span></div>
+                </button>
+                <button type="button" class="shot-card" onclick="openLightbox('tiny', 6)">
+                  <div class="shot-thumb"><img src="타이니히어로즈_1920x1080/07_결투장.jpg" alt="타이니 히어로즈 스크린샷 07 - 결투장" loading="lazy" /></div>
+                  <div class="shot-caption"><span class="shot-num">07</span><span data-ko="결투장" data-en="Arena">결투장</span></div>
+                </button>
+                <button type="button" class="shot-card" onclick="openLightbox('tiny', 7)">
+                  <div class="shot-thumb"><img src="타이니히어로즈_1920x1080/08_길드.jpg" alt="타이니 히어로즈 스크린샷 08 - 길드" loading="lazy" /></div>
+                  <div class="shot-caption"><span class="shot-num">08</span><span data-ko="길드" data-en="Guild">길드</span></div>
+                </button>
               </div>
             </div>
           </article>
@@ -1380,8 +1927,8 @@
             <div class="info-row">
               <dt data-ko="사업장 소재지 (Business Address)" data-en="Business Address">사업장 소재지 (Business Address)</dt>
               <dd>
-                <div class="info-strong">서울특별시 송파구 백제고분로28길 20-19, 403호(삼전동, 한양골든빌라)</div>
-                <p class="address-en">#403, Hanyang Golden Villa, 20-19, Baekjegobun-ro 28-gil, Songpa-gu, Seoul, Republic of Korea</p>
+                <div class="info-strong">서울특별시 송파구 백제고분로28길 20-19, 403호</div>
+                <p class="address-en">#403, 20-19, Baekjegobun-ro 28-gil, Songpa-gu, Seoul, Republic of Korea</p>
               </dd>
             </div>
 
@@ -1450,7 +1997,7 @@
           <strong>사업자등록번호:</strong> 409-38-01738
         </p>
         <p>
-          <strong>사업장 소재지:</strong> 서울특별시 송파구 백제고분로28길 20-19, 403호(삼전동, 한양골든빌라)
+          <strong>사업장 소재지:</strong> 서울특별시 송파구 백제고분로28길 20-19, 403호
         </p>
         <p>
           <strong>업태/종목:</strong> 정보통신업 / 모바일 게임 소프트웨어 개발 및 공급업, 기타 게임 소프트웨어 개발 및 공급업 &nbsp;|&nbsp;
@@ -1461,9 +2008,70 @@
     </div>
   </footer>
 
+  <!-- ==================== Screenshot Lightbox Modal ==================== -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-labelledby="lightbox-game" onclick="handleLightboxBackdrop(event)">
+    <div class="lightbox-top">
+      <div class="lightbox-meta">
+        <span id="lightbox-game" class="lightbox-game"></span>
+        <span id="lightbox-caption" class="lightbox-caption"></span>
+        <span id="lightbox-counter" class="lightbox-counter">1 / 8</span>
+      </div>
+      <button type="button" class="lightbox-close" onclick="closeLightbox()" aria-label="닫기">&times;</button>
+    </div>
+
+    <div class="lightbox-stage">
+      <button type="button" class="lightbox-nav" onclick="stepLightbox(-1)" aria-label="이전 이미지">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+      </button>
+      <div class="lightbox-img-wrap">
+        <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+      </div>
+      <button type="button" class="lightbox-nav" onclick="stepLightbox(1)" aria-label="다음 이미지">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+      </button>
+    </div>
+
+    <div id="lightbox-thumbs" class="lightbox-thumbs"></div>
+  </div>
+
   <!-- ==================== Vanilla JavaScript ==================== -->
   <script>
+    let currentLang = 'ko';
+
+    const GALLERIES = {
+      joseon: {
+        title: { ko: '《조선맞고록》', en: 'Joseon Matgorok' },
+        items: [
+          { src: '구글플레이/screenshot_01_손맛타격_1920x1080.png', ko: '01 · 손맛 타격', en: '01 · Ink-Splash Impact' },
+          { src: '구글플레이/screenshot_02_고스톱승부_1920x1080.png', ko: '02 · 고스톱 승부', en: '02 · Go-Stop Showdown' },
+          { src: '구글플레이/screenshot_03_20명캐릭터_1920x1080.png', ko: '03 · 20명 캐릭터', en: '03 · 20 Characters' },
+          { src: '구글플레이/screenshot_04_천명패스토리_1920x1080.png', ko: '04 · 천명패 스토리', en: '04 · Fate Card Story' },
+          { src: '구글플레이/screenshot_05_묘수풀이50탄_1920x1080.png', ko: '05 · 묘수풀이 50탄', en: '05 · 50 Puzzle Stages' },
+          { src: '구글플레이/screenshot_06_전략아이템_1920x1080.png', ko: '06 · 전략 아이템', en: '06 · Strategic Items' },
+          { src: '구글플레이/screenshot_07_패스킨도감_1920x1080.png', ko: '07 · 패 스킨 도감', en: '07 · Card Skin Codex' },
+          { src: '구글플레이/screenshot_08_매일다른판_1920x1080.png', ko: '08 · 매일 다른 판', en: '08 · Daily Matches' }
+        ]
+      },
+      tiny: {
+        title: { ko: '《타이니 히어로즈》', en: 'Tiny Heroes' },
+        items: [
+          { src: '타이니히어로즈_1920x1080/01_전투.jpg', ko: '01 · 전투', en: '01 · Auto Battle' },
+          { src: '타이니히어로즈_1920x1080/02_영웅.jpg', ko: '02 · 영웅', en: '02 · Heroes' },
+          { src: '타이니히어로즈_1920x1080/03_십이지신.jpg', ko: '03 · 십이지신', en: '03 · Twelve Zodiac' },
+          { src: '타이니히어로즈_1920x1080/04_보스.jpg', ko: '04 · 보스', en: '04 · Boss Raid' },
+          { src: '타이니히어로즈_1920x1080/05_환수.jpg', ko: '05 · 환수', en: '05 · Spirit Beasts' },
+          { src: '타이니히어로즈_1920x1080/06_모험.jpg', ko: '06 · 모험', en: '06 · Adventure' },
+          { src: '타이니히어로즈_1920x1080/07_결투장.jpg', ko: '07 · 결투장', en: '07 · Arena' },
+          { src: '타이니히어로즈_1920x1080/08_길드.jpg', ko: '08 · 길드', en: '08 · Guild' }
+        ]
+      }
+    };
+
+    let activeGalleryKey = null;
+    let activeSlideIndex = 0;
+
     function setLanguage(lang) {
+      currentLang = lang;
       document.documentElement.lang = lang;
 
       const btnKo = document.getElementById('btn-ko');
@@ -1478,7 +2086,93 @@
       document.querySelectorAll('[data-ko][data-en]').forEach((el) => {
         el.textContent = el.getAttribute(`data-${lang}`);
       });
+
+      if (activeGalleryKey) {
+        renderLightbox();
+      }
     }
+
+    function scrollGallery(trackId, direction) {
+      const track = document.getElementById(trackId);
+      if (!track) return;
+      const step = Math.max(260, Math.round(track.clientWidth * 0.75));
+      track.scrollBy({ left: direction * step, behavior: 'smooth' });
+    }
+
+    function openLightbox(galleryKey, index) {
+      activeGalleryKey = galleryKey;
+      activeSlideIndex = index;
+
+      const gallery = GALLERIES[galleryKey];
+      const thumbsEl = document.getElementById('lightbox-thumbs');
+      thumbsEl.innerHTML = '';
+
+      gallery.items.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'lightbox-thumb';
+        btn.setAttribute('aria-label', item[currentLang]);
+        btn.onclick = () => {
+          activeSlideIndex = idx;
+          renderLightbox();
+        };
+        const img = document.createElement('img');
+        img.src = item.src;
+        img.alt = item[currentLang];
+        btn.appendChild(img);
+        thumbsEl.appendChild(btn);
+      });
+
+      renderLightbox();
+      document.getElementById('lightbox').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function renderLightbox() {
+      const gallery = GALLERIES[activeGalleryKey];
+      if (!gallery) return;
+      const item = gallery.items[activeSlideIndex];
+
+      document.getElementById('lightbox-game').textContent = gallery.title[currentLang];
+      document.getElementById('lightbox-caption').textContent = item[currentLang];
+      document.getElementById('lightbox-counter').textContent = `${activeSlideIndex + 1} / ${gallery.items.length}`;
+
+      const imgEl = document.getElementById('lightbox-img');
+      imgEl.src = item.src;
+      imgEl.alt = `${gallery.title[currentLang]} - ${item[currentLang]}`;
+
+      const thumbBtns = document.querySelectorAll('#lightbox-thumbs .lightbox-thumb');
+      thumbBtns.forEach((btn, idx) => {
+        btn.classList.toggle('is-active', idx === activeSlideIndex);
+      });
+    }
+
+    function stepLightbox(delta) {
+      const gallery = GALLERIES[activeGalleryKey];
+      if (!gallery) return;
+      const len = gallery.items.length;
+      activeSlideIndex = (activeSlideIndex + delta + len) % len;
+      renderLightbox();
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.add('hidden');
+      document.body.style.overflow = '';
+      activeGalleryKey = null;
+    }
+
+    function handleLightboxBackdrop(event) {
+      if (event.target.id === 'lightbox' || event.target.classList.contains('lightbox-img-wrap')) {
+        closeLightbox();
+      }
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (!activeGalleryKey) return;
+      if (event.key === 'Escape') closeLightbox();
+      else if (event.key === 'ArrowLeft') stepLightbox(-1);
+      else if (event.key === 'ArrowRight') stepLightbox(1);
+    });
 
     let copyToastTimer = null;
 
