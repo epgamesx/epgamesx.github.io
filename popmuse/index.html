@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Pop Muse — Idle Brick Breaker | 방치형 벽돌깨기</title>
+  <meta name="description" content="Balls smash bricks on their own and reveal 24 hidden illustrations step by step: Sketch, Line Art, Color, Final. Free on Android & iOS." />
+  <meta name="theme-color" content="#12162b" />
+
+  <!-- Open Graph / KakaoTalk / Discord / X Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Pop Muse — Idle Brick Breaker" />
+  <meta property="og:description" content="공이 알아서 벽돌을 깨고 숨은 일러스트 24장이 스케치→선화→채색→완성으로 드러나는 방치형 벽돌깨기 | Free on Google Play & App Store" />
+  <meta property="og:image" content="https://epgamesx.github.io/popmuse/assets/og_card.jpg" />
+  <meta property="og:url" content="https://epgamesx.github.io/popmuse/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Pop Muse — Idle Brick Breaker" />
+  <meta name="twitter:description" content="11 wild balls smash bricks to reveal 24 hidden anime illustrations from Sketch to Final." />
+  <meta name="twitter:image" content="https://epgamesx.github.io/popmuse/assets/og_card.jpg" />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+
+  <style>
+    :root {
+      --bg-top: #0f1328;
+      --bg-mid: #1a1f3d;
+      --bg-bot: #121528;
+      --card: rgba(255, 255, 255, 0.06);
+      --card-border: rgba(255, 255, 255, 0.13);
+      --text: #f5f7ff;
+      --muted: #b6bfd8;
+      --accent: #ff6ba9;
+      --accent-2: #6ecbff;
+      --gold: #ffd166;
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", "Hiragino Sans", "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(600px 420px at 15% 10%, rgba(255, 107, 169, 0.22), transparent 65%),
+        radial-gradient(560px 420px at 85% 22%, rgba(110, 203, 255, 0.18), transparent 65%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+      min-height: 100vh;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 18px 64px;
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s;
+    }
+    .lang-switch button.active {
+      background: linear-gradient(135deg, var(--accent), #ff8fb8);
+      color: #fff;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+      padding: 18px 0 36px;
+    }
+
+    .app-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .app-icon {
+      width: 78px;
+      height: 78px;
+      border-radius: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.18);
+      flex-shrink: 0;
+    }
+    .title-group h1 {
+      font-size: clamp(30px, 5vw, 44px);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #fff 0%, #ffd8ea 55%, #bfeaff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle {
+      font-size: 15px;
+      color: var(--gold);
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .lead {
+      font-size: 16.5px;
+      color: #e4e9fb;
+      margin-bottom: 22px;
+      max-width: 500px;
+    }
+
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .store-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 196px;
+      padding: 13px 20px;
+      border-radius: 14px;
+      text-decoration: none;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      cursor: pointer;
+      position: relative;
+    }
+    .store-btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+    }
+    .store-btn.primary-os {
+      background: linear-gradient(135deg, #ff5c9f 0%, #7d5cff 100%);
+      border-color: rgba(255, 255, 255, 0.4);
+      box-shadow: 0 10px 28px rgba(255, 92, 159, 0.35);
+    }
+    .store-btn.soon {
+      opacity: 0.85;
+    }
+    .store-btn svg {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      fill: currentColor;
+    }
+    .store-btn .meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.18;
+    }
+    .store-btn .small {
+      font-size: 11px;
+      opacity: 0.88;
+      font-weight: 600;
+    }
+    .store-btn .big {
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .soon-pill {
+      position: absolute;
+      top: -9px;
+      right: 12px;
+      font-size: 10.5px;
+      font-weight: 800;
+      background: var(--gold);
+      color: #1a1625;
+      padding: 2px 8px;
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.28);
+    }
+
+    .meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .pill {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--card-border);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    /* Phone preview */
+    .phone-wrap {
+      display: flex;
+      justify-content: center;
+    }
+    .phone {
+      width: 100%;
+      max-width: 295px;
+      border-radius: 30px;
+      padding: 10px;
+      background: linear-gradient(155deg, rgba(255,255,255,0.22), rgba(255,255,255,0.04));
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .phone img {
+      display: block;
+      width: 100%;
+      border-radius: 22px;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+      background: #0b0e1c;
+    }
+
+    /* Features */
+    .section-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 28px 0 14px;
+      letter-spacing: -0.01em;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px;
+      backdrop-filter: blur(8px);
+    }
+    .card .emoji {
+      font-size: 24px;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .card h3 {
+      font-size: 16px;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+    .card p {
+      font-size: 13.8px;
+      color: var(--muted);
+    }
+
+    /* Screenshots */
+    .shots {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .shot {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+      background: #0d1020;
+      cursor: pointer;
+      transition: transform 0.18s ease;
+    }
+    .shot:hover { transform: translateY(-3px); }
+    .shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(20, 24, 46, 0.96);
+      border: 1px solid rgba(255, 209, 102, 0.6);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 50;
+      text-align: center;
+      max-width: 90vw;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 8, 18, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 94vw;
+      max-height: 90vh;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 48px;
+      padding-top: 22px;
+      border-top: 1px solid var(--card-border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer a {
+      color: #cfe0ff;
+      text-decoration: none;
+      margin-right: 14px;
+    }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 780px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 24px;
+      }
+      .app-head { justify-content: center; text-align: left; }
+      .lead { margin-left: auto; margin-right: auto; }
+      .badges-row, .meta-tags { justify-content: center; }
+      .store-btn { flex: 1 1 160px; justify-content: center; }
+      .features { grid-template-columns: 1fr; }
+      .shots { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .phone { max-width: 260px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">EP Games</div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="ko">한국어</button>
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="ja">日本語</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="app-head">
+          <img class="app-icon" src="assets/icon.png" alt="Pop Muse Icon" />
+          <div class="title-group">
+            <h1>Pop Muse</h1>
+            <div class="subtitle" data-i18n="subtitle">방치형 벽돌깨기 · 그림 완성</div>
+          </div>
+        </div>
+
+        <p class="lead" data-i18n="lead">
+          공을 띄워 두면 알아서 벽돌을 깨고, 숨겨진 일러스트 24장이 스케치 → 선화 → 채색 → 완성 4단계로 드러납니다.
+        </p>
+
+        <div class="badges-row">
+          <a id="btn-android" class="store-btn" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.61 1.814L13.793 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .61-.92zm11.24 11.24l2.74 2.74-11.21 6.38 8.47-9.12zm3.76-3.76l2.43 1.38c.61.35.61 1.31 0 1.66l-2.43 1.38-2.99-2.21 2.99-2.21zM6.38 1.826l11.21 6.38-2.74 2.74-8.47-9.12z"/></svg>
+            <span class="meta">
+              <span class="small" data-i18n="gp_small">다운로드</span>
+              <span class="big">Google Play</span>
+            </span>
+          </a>
+
+          <a id="btn-ios" class="store-btn" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.62.71-1.16 1.86-1.01 2.96 1.07.08 2.16-.53 2.83-1.34z"/></svg>
+            <span class="meta">
+              <span class="small" data-i18n="ios_small">다운로드</span>
+              <span class="big">App Store</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="meta-tags">
+          <span class="pill" data-i18n="tag_free">무료 플레이</span>
+          <span class="pill" data-i18n="tag_balls">특수 공 11종</span>
+          <span class="pill" data-i18n="tag_pics">일러스트 24장 · 96단계</span>
+          <span class="pill" data-i18n="tag_lang">16개 언어 지원</span>
+        </div>
+      </div>
+
+      <div class="phone-wrap">
+        <div class="phone">
+          <img src="assets/preview.gif" alt="Pop Muse Gameplay Preview" />
+        </div>
+      </div>
+    </section>
+
+    <h2 class="section-title" data-i18n="feat_title">게임 특징</h2>
+    <section class="features">
+      <div class="card">
+        <span class="emoji">⚡</span>
+        <h3 data-i18n="f1_title">개성 넘치는 공 11종</h3>
+        <p data-i18n="f1_desc">번개 체인, 양방향 광선, 미사일, 폭발, 분신까지! 공을 모으고 키울수록 외형과 화력이 진화합니다.</p>
+      </div>
+      <div class="card">
+        <span class="emoji">🎨</span>
+        <h3 data-i18n="f2_title">4단계 일러스트 완성</h3>
+        <p data-i18n="f2_desc">벽돌을 깰 때마다 숨겨진 그림이 스케치 → 선화 → 채색 → 완성 순으로 드러나며 갤러리에 영구 소장됩니다.</p>
+      </div>
+      <div class="card">
+        <span class="emoji">👆</span>
+        <h3 data-i18n="f3_title">조작 없이 방치 + 직접 탭</h3>
+        <p data-i18n="f3_desc">켜 두기만 해도 자동 진행되고, 손가락으로 벽돌을 직접 터뜨리거나 피버·특수 아이템으로 시원하게 밀어낼 수 있어요.</p>
+      </div>
+    </section>
+
+    <h2 class="section-title" data-i18n="shot_title">스크린샷</h2>
+    <section class="shots">
+      <div class="shot"><img id="shot1" src="assets/shot1_ko.jpg" alt="Pop Muse Fever Action" loading="lazy" /></div>
+      <div class="shot"><img id="shot2" src="assets/shot2_ko.jpg" alt="Pop Muse Picture Complete" loading="lazy" /></div>
+      <div class="shot"><img id="shot3" src="assets/shot3_ko.jpg" alt="Pop Muse Gallery" loading="lazy" /></div>
+    </section>
+
+    <footer>
+      <div>
+        <a href="https://epgamesx.github.io/epgames-privacy/privacy-policy" target="_blank" rel="noopener" data-i18n="privacy">개인정보처리방침</a>
+        <a href="https://epgamesx.github.io/epgames-privacy/support" target="_blank" rel="noopener" data-i18n="support">고객지원</a>
+        <a href="mailto:epgamesx@gmail.com">epgamesx@gmail.com</a>
+      </div>
+      <div>© 2026 EP Games</div>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="lightbox" class="lightbox" aria-label="Close screenshot preview"><img id="lightbox-img" src="" alt="" /></div>
+
+  <script>
+    // =========================================================================
+    // ★ 스토어 승인 직후 여기 4줄만 수정해서 배포하면 바로 다운로드 버튼 활성화!
+    // =========================================================================
+    const STORE_CONFIG = {
+      googlePlayUrl: "https://play.google.com/store/apps/details?id=com.epgames.popmuse.gp",
+      appStoreUrl: "",       // 예: "https://apps.apple.com/app/id1234567890"
+      googlePlayLive: false, // 구글 플레이 공개되면 true로 변경
+      appStoreLive: false    // 앱스토어 공개되면 true로 변경
+    };
+
+    const I18N = {
+      ko: {
+        subtitle: "방치형 벽돌깨기 · 숨은 그림 완성",
+        lead: "공을 띄워 두면 알아서 벽돌을 깨고, 숨겨진 일러스트 24장이 스케치 → 선화 → 채색 → 완성 4단계로 드러납니다.",
+        gp_small: "Android 다운로드",
+        ios_small: "iOS 다운로드",
+        soon_badge: "심사 중",
+        soon_msg: "스토어 출시 심사 중입니다! 곧 다운로드할 수 있어요.",
+        tag_free: "무료 플레이",
+        tag_balls: "특수 공 11종",
+        tag_pics: "일러스트 24장 · 96단계",
+        tag_lang: "16개 언어 지원",
+        feat_title: "게임 특징",
+        f1_title: "개성 넘치는 공 11종",
+        f1_desc: "번개 체인, 양방향 광선, 미사일, 폭발, 분신까지! 공을 모으고 키울수록 외형과 화력이 진화합니다.",
+        f2_title: "4단계 일러스트 완성",
+        f2_desc: "벽돌을 깰 때마다 숨겨진 그림이 스케치 → 선화 → 채색 → 완성 순으로 드러나며 갤러리에 영구 소장됩니다.",
+        f3_title: "조작 없이 방치 + 직접 탭",
+        f3_desc: "켜 두기만 해도 자동 진행되고, 손가락으로 벽돌을 직접 터뜨리거나 피버·특수 아이템으로 시원하게 밀어낼 수 있어요.",
+        shot_title: "스크린샷",
+        privacy: "개인정보처리방침",
+        support: "고객지원"
+      },
+      en: {
+        subtitle: "Idle Brick Breaker · Reveal Hidden Art",
+        lead: "Let 11 wild balls smash bricks on their own and uncover 24 hidden anime illustrations step by step: Sketch, Line Art, Color, Final.",
+        gp_small: "Get it on",
+        ios_small: "Download on the",
+        soon_badge: "Coming Soon",
+        soon_msg: "Currently in store review — launching very soon!",
+        tag_free: "Free to Play",
+        tag_balls: "11 Special Balls",
+        tag_pics: "24 Pictures · 96 Stages",
+        tag_lang: "16 Languages",
+        feat_title: "Highlights",
+        f1_title: "11 Distinct Balls",
+        f1_desc: "Chain lightning, dual beams, missiles, bombs, clones and more — upgrade and evolve their look and firepower.",
+        f2_title: "4-Stage Art Reveal",
+        f2_desc: "Every picture unfolds from Sketch to Line Art, Color, and Final with a watercolor replay and permanent Gallery bonus.",
+        f3_title: "Relaxed Idle + Tap Action",
+        f3_desc: "Runs smoothly hands-free, or tap bricks directly and unleash Fever & Diamond items whenever you want a burst.",
+        shot_title: "Screenshots",
+        privacy: "Privacy Policy",
+        support: "Support"
+      },
+      ja: {
+        subtitle: "放置ブロック崩し · 隠れた絵を完成",
+        lead: "玉を飛ばすだけで自動でブロックを破壊！24枚の隠れたイラストが「ラフ → 線画 → 着彩 → 完成」の4段階で少しずつ現れます。",
+        gp_small: "Androidで入手",
+        ios_small: "App Storeで入手",
+        soon_badge: "審査中",
+        soon_msg: "現在ストア審査中です！まもなく公開されます。",
+        tag_free: "基本プレイ無料",
+        tag_balls: "個性的な玉 11種",
+        tag_pics: "イラスト24枚 · 96段階",
+        tag_lang: "16言語対応",
+        feat_title: "ゲームの特徴",
+        f1_title: "11種類の特殊ボール",
+        f1_desc: "雷・双方向光線・ミサイル・爆発・分身など、育てるほど見た目も火力もパワーアップ！",
+        f2_title: "4段階で絵が完成",
+        f2_desc: "ブロックの奥からラフ→線画→着彩→完成の順にイラストが出現。画集に保存して収入ボーナスも増加！",
+        f3_title: "放置でもタップでも爽快",
+        f3_desc: "見ているだけで進み、直接タップやフィーバー・特殊アイテムで一気にブロックを粉砕できます。",
+        shot_title: "スクリーンショット",
+        privacy: "プライバシーポリシー",
+        support: "サポート"
+      }
+    };
+
+    let currentLang = "en";
+    const toastEl = document.getElementById("toast");
+    let toastTimer;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+    }
+
+    function applyButtons() {
+      const btnA = document.getElementById("btn-android");
+      const btnI = document.getElementById("btn-ios");
+      const ua = navigator.userAgent || "";
+      const isAndroid = /android/i.test(ua);
+      const isIOS = /iPhone|iPad|iPod/i.test(ua);
+
+      btnA.classList.toggle("primary-os", isAndroid || !isIOS);
+      btnI.classList.toggle("primary-os", isIOS);
+
+      setupStoreButton(btnA, STORE_CONFIG.googlePlayLive, STORE_CONFIG.googlePlayUrl);
+      setupStoreButton(btnI, STORE_CONFIG.appStoreLive, STORE_CONFIG.appStoreUrl);
+    }
+
+    function setupStoreButton(el, isLive, url) {
+      const oldBadge = el.querySelector(".soon-pill");
+      if (oldBadge) oldBadge.remove();
+
+      if (isLive && url) {
+        el.href = url;
+        el.classList.remove("soon");
+        el.onclick = null;
+      } else {
+        el.href = "#";
+        el.classList.add("soon");
+        const pill = document.createElement("span");
+        pill.className = "soon-pill";
+        pill.textContent = I18N[currentLang].soon_badge;
+        el.appendChild(pill);
+        el.onclick = (e) => {
+          e.preventDefault();
+          showToast(I18N[currentLang].soon_msg);
+        };
+      }
+    }
+
+    function setLang(lang) {
+      currentLang = I18N[lang] ? lang : "en";
+      document.documentElement.lang = currentLang;
+      const dict = I18N[currentLang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll(".lang-switch button").forEach((b) => {
+        b.classList.toggle("active", b.dataset.lang === currentLang);
+      });
+      document.getElementById("shot1").src = `assets/shot1_${currentLang}.jpg`;
+      document.getElementById("shot2").src = `assets/shot2_${currentLang}.jpg`;
+      document.getElementById("shot3").src = `assets/shot3_${currentLang}.jpg`;
+      applyButtons();
+    }
+
+    document.querySelectorAll(".lang-switch button").forEach((b) => {
+      b.addEventListener("click", () => setLang(b.dataset.lang));
+    });
+
+    // Lightbox for screenshots
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lightbox-img");
+    document.querySelectorAll(".shot img").forEach((img) => {
+      img.addEventListener("click", () => {
+        lbImg.src = img.src;
+        lb.classList.add("open");
+      });
+    });
+    lb.addEventListener("click", () => lb.classList.remove("open"));
+
+    // Detect browser language on first load
+    const navLang = (navigator.language || "en").toLowerCase();
+    const initial = navLang.startsWith("ko") ? "ko" : navLang.startsWith("ja") ? "ja" : "en";
+    setLang(initial);
+  </script>
+</body>
+</html>
